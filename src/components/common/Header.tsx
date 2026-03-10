@@ -1,6 +1,6 @@
 import { useState, useEffect, type FC } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ScheduleCallModal } from './ScheduleCallModal'
+import { useScheduleCall } from '../../context/ScheduleCallContext'
 import { t } from '../../i18n'
 
 export type NavItem = {
@@ -26,7 +26,7 @@ interface HeaderProps {
 
 const Header: FC<HeaderProps> = ({ secondaryNavItems, secondaryNavClassName }) => {
     const [isMenuOpen, setIsMenuOpen] = useState(false)
-    const [isScheduleModalOpen, setIsScheduleModalOpen] = useState(false)
+    const { openScheduleModal } = useScheduleCall()
 
     // Lock body scroll when menu is open
     useEffect(() => {
@@ -50,7 +50,7 @@ const Header: FC<HeaderProps> = ({ secondaryNavItems, secondaryNavClassName }) =
 
                     <div className="hidden items-start gap-8 md:flex">
                         <button
-                            onClick={() => setIsScheduleModalOpen(true)}
+                            onClick={openScheduleModal}
                             className="hidden md:inline-flex items-center gap-3 rounded-2xl bg-blue-600 px-9 py-4 text-sm font-bold uppercase tracking-[0.15em] text-white shadow-[0_10px_20px_rgba(0,87,255,0.25)] hover:bg-blue-700 transition"
                         >
                             {t('header.scheduleCallDesktop')}
@@ -155,7 +155,7 @@ const Header: FC<HeaderProps> = ({ secondaryNavItems, secondaryNavClassName }) =
                             <button
                                 onClick={() => {
                                     setIsMenuOpen(false)
-                                    setIsScheduleModalOpen(true)
+                                    openScheduleModal()
                                 }}
                                 className="w-full rounded-full bg-blue-600 px-6 py-4 text-center text-sm font-bold uppercase tracking-[0.2em] text-white shadow-lg transition hover:bg-blue-700"
                             >
@@ -165,11 +165,6 @@ const Header: FC<HeaderProps> = ({ secondaryNavItems, secondaryNavClassName }) =
                     </motion.div>
                 )}
             </AnimatePresence>
-
-            <ScheduleCallModal
-                isOpen={isScheduleModalOpen}
-                onClose={() => setIsScheduleModalOpen(false)}
-            />
         </>
     )
 }

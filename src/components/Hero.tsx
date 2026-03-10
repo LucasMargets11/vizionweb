@@ -1,7 +1,10 @@
 import type { FC } from 'react'
 import VizionLogo3D from './VizionLogo3D'
+import { useScheduleCall } from '../context/ScheduleCallContext'
 
 export const Hero: FC = () => {
+    const { openScheduleModal } = useScheduleCall()
+
     return (
         <section
             id="hero"
@@ -22,12 +25,12 @@ export const Hero: FC = () => {
                         En Vizion combinamos producción audiovisual con desarrollo web y automatizaciones. Creamos contenido y herramientas digitales que trabajan juntas para atraer, convertir y fidelizar a tu audiencia.
                     </p>
                     <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-                        <a
-                            href="#contact"
+                        <button
+                            onClick={openScheduleModal}
                             className="rounded-full bg-blue-600 px-8 py-3 text-center text-sm font-semibold uppercase tracking-widest text-white transition-colors hover:bg-blue-500"
                         >
                             Agenda una llamada
-                        </a>
+                        </button>
                         <a
                             href="#portfolio"
                             className="rounded-full border border-slate-300 px-8 py-3 text-center text-sm font-semibold uppercase tracking-widest text-slate-900 transition-colors hover:border-slate-900"
